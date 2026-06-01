@@ -1,0 +1,153 @@
+\documentclass[stu,12pt]{apa7}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+
+\shorttitle{Visor global de utilidad y márgenes}
+\title{INFORME DE ANÁLISIS DE NEGOCIO\\Visor Global de Análisis de Utilidad y Márgenes\\Dashboard de Business Intelligence \textbullet{} Power BI}
+\author{Milagros Vairo}
+\affiliation{Tecnóloga en Informática}
+\course{Analista de Datos / BI}
+\duedate{1 de junio de 2026}
+\professor{}
+
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\setlength{\headheight}{15.5pt}
+\setlist[itemize]{leftmargin=1.2em}
+
+\begin{document}
+\begin{titlepage}
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+{\Large \textbf{INFORME DE ANÁLISIS DE NEGOCIO}}\\[0.9cm]
+{\Large Visor Global de Análisis de Utilidad y Márgenes}\\[0.6cm]
+{\large Dashboard de Business Intelligence \textbullet{} Power BI}\\[1.6cm]
+{\large Período Analizado: 2025 -- 2027}\\[0.4cm]
+{\large Elaborado por: Milagros Vairo}\\[0.4cm]
+{\large Perfil: Tecnóloga en Informática \textbar{} Analista de Datos / BI}
+\end{center}
+\end{titlepage}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\tableofcontents
+\clearpage
+
+\section{Resumen ejecutivo}
+El presente informe documenta el diseño, desarrollo e interpretación del dashboard interactivo \textit{Visor global de análisis de utilidad y márgenes}. La solución fue desarrollada en Microsoft Power BI con el objetivo de proporcionar visibilidad integral sobre el desempeño financiero global del negocio.
+
+La herramienta consolida datos transaccionales y ofrece una vista unificada de los indicadores clave de rendimiento (KPI) relacionados con ingresos, costos, utilidad y márgenes. Durante el período analizado, comprendido entre 2025 y 2027, la organización registró ingresos totales por 3,36 mil millones y una utilidad neta de 671,11 millones, con un margen global del 19,95\%. El análisis evidencia una fuerte concentración de la rentabilidad en los mercados de América y Asia, lo que abre oportunidades de optimización operativa en otras regiones.
+
+\section{Objetivos del análisis}
+El dashboard se concibió para transformar datos brutos en información estructurada y responder de forma sistemática a preguntas estratégicas del negocio. Los objetivos principales de la solución son los siguientes:
+
+\begin{itemize}
+  \item \textbf{Identificación de la rentabilidad geográfica:} determinar qué continentes y países generan la mayor contribución a la utilidad consolidada, diferenciando volumen de ventas y eficiencia de margen.
+  \item \textbf{Análisis de tendencias temporales:} visualizar el comportamiento de la utilidad a nivel anual y trimestral para identificar patrones de crecimiento o estacionalidad.
+  \item \textbf{Habilitación de análisis exploratorio (self-service BI):} dotar al usuario de capacidades de filtrado dinámico por múltiples dimensiones, como año, tipo de producto y categoría de producto, para explorar los datos de manera autónoma y ágil.
+\end{itemize}
+
+\section{Metodología y arquitectura técnica}
+\subsection{Extracción y transformación de datos}
+El proceso de preparación de la información comenzó con la extracción desde orígenes estructurados en formato Excel (.xlsx). Mediante el editor de Power Query, se ejecutaron tareas de limpieza y transformación (ETL), que incluyeron la asignación correcta de tipos de datos, la estandarización de columnas y la depuración general. Este proceso aseguró un conjunto de datos robusto y optimizado para el motor analítico de Power BI.
+
+\subsection{Cálculos analíticos y lenguaje DAX}
+Para garantizar el rendimiento y la precisión del reporte, las métricas de negocio se desarrollaron mediante expresiones DAX (\textit{Data Analysis Expressions}). Se aplicaron buenas prácticas con la creación de medidas explícitas y el uso de funciones seguras para evitar errores en tiempo de ejecución, especialmente en divisiones por cero.
+
+\section{Arquitectura del modelo de datos}
+El modelado de la información se estructuró bajo un enfoque semidesnormalizado, priorizando la eficiencia en la carga de datos y la velocidad de respuesta del tablero. La arquitectura se compone de la siguiente manera:
+
+\begin{itemize}
+  \item \textbf{Tabla principal (Datos):} actúa como tabla de hechos consolidada e integra las transacciones financieras junto con las dimensiones geográficas y temporales aplanadas.
+  \item \textbf{Tabla de dimensión (Productos):} se relaciona con la tabla principal mediante un filtrado unidireccional, con relación de uno a varios a través de la clave \textit{Tipo Producto}, lo que habilita una segmentación granular.
+  \item \textbf{Tabla de métricas (Medidas):} se implementó como una tabla independiente, utilizada exclusivamente para centralizar los cálculos DAX. Esta decisión facilita el mantenimiento, la escalabilidad del proyecto y el orden visual del modelo.
+\end{itemize}
+
+\section{Guía de navegación y uso}
+El dashboard fue diseñado para facilitar el análisis exploratorio por parte de usuarios de negocio sin perfil técnico. La navegación se estructura de la siguiente manera:
+
+\begin{itemize}
+  \item \textbf{Segmentación global (parte superior):} los usuarios pueden filtrar dinámicamente toda la vista mediante los menús desplegables de año, tipo de producto y categoría de producto.
+  \item \textbf{Interacción geográfica (mapa central):} el mapa de burbujas permite identificar visualmente el peso de la utilidad por región. Al seleccionar un país o continente específico, el resto de los gráficos se filtra automáticamente para mostrar solo los datos de la región elegida.
+  \item \textbf{Lectura de tablas (parte inferior izquierda):} la tabla de desglose por país incorpora un orden descendente por utilidad y formatos de color en la columna de márgenes para detectar anomalías o rendimientos destacados con rapidez.
+\end{itemize}
+
+\section{Decisiones de diseño y experiencia de usuario}
+La interfaz visual se diseñó aplicando principios de experiencia de usuario (UX) para asegurar la usabilidad y la correcta adopción de la herramienta:
+
+\begin{itemize}
+  \item \textbf{Jerarquía visual y flujo en F:} se implementó un recorrido de lectura natural, de izquierda a derecha y de arriba hacia abajo. Las tarjetas con los KPI macro más importantes, como margen, ingresos y utilidad, se ubicaron estratégicamente en el cuadrante superior izquierdo para guiar la atención inicial del usuario antes de pasar al desglose geográfico y temporal.
+  \item \textbf{Reducción de la carga cognitiva:} se aplicó el principio de \enquote{menos es más}, con un uso eficiente del espacio en blanco entre los visuales. Se omitieron bordes innecesarios y elementos decorativos superfluos para maximizar la legibilidad de los datos.
+  \item \textbf{Accesibilidad y consistencia visual:} se definió una paleta cromática de alto contraste, con tonalidades cálidas y escalas de grises para representar métricas y categorizaciones geográficas. Esto facilita la distinción de los elementos gráficos y reduce la fatiga visual durante sesiones prolongadas de análisis.
+\end{itemize}
+
+\section{Hallazgos clave}
+El análisis exploratorio de los datos arrojó las siguientes conclusiones estratégicas:
+
+\begin{itemize}
+  \item \textbf{Dominio de mercado biconinental:} la distribución geográfica evidencia que América concentra el mayor volumen de utilidad con un 39,14\% (262,7 millones), seguida por Asia con un 35,2\% (236,2 millones). En conjunto, ambas regiones representan casi el 75\% de la ganancia global de la compañía.
+  \item \textbf{Liderazgo en volumen versus eficiencia:} al desglosar el análisis a nivel país, China (86,94 millones) y Alemania (83,74 millones) lideran en volumen absoluto de utilidad. No obstante, en términos de eficiencia operativa, Australia destaca con un margen del 29,42\%, muy por encima del promedio global del 19,95\%.
+  \item \textbf{Áreas de foco para optimización:} regiones como África y Oceanía presentan un impacto menor en el acumulado total. Asimismo, países con volúmenes transaccionales considerables, como Ecuador (15,26\%) y Argelia (13,86\%), operan con márgenes significativamente inferiores al promedio, lo que sugiere la necesidad de revisar sus estructuras de costos logísticos y operativos.
+\end{itemize}
+
+\section{Glosario técnico de métricas (DAX)}
+Para asegurar la correcta interpretación de la información por parte de los grupos de interés y garantizar la mantenibilidad del proyecto, se detallan las medidas implementadas en la tabla \ref{tab:metricas-dax}.
+
+\begin{table}[htbp]
+\caption{Medidas DAX utilizadas en el modelo}
+\label{tab:metricas-dax}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.28\textwidth} >{\RaggedRight\arraybackslash}X}
+\hline
+\textbf{Nombre de la medida} & \textbf{Fórmula DAX} & \textbf{Interpretación de negocio} \\
+\hline
+Total Ingresos & \texttt{SUM(Datos[Ingresos])} & Cuantifica el volumen total de facturación bruta antes de descontar cualquier costo operativo. \\
+Total Gastos & \texttt{SUM(Datos[Gastos])} & Consolida los costos directos asociados a la comercialización en el período analizado. \\
+Total Utilidad & \texttt{[Total Ingresos] - [Total Gastos]} & Representa la ganancia económica neta generada y constituye el KPI principal de éxito. \\
+Margen & \texttt{DIVIDE([Total Utilidad], [Total Ingresos], 0)} & Mide la eficiencia financiera e indica qué porcentaje de los ingresos se convierte en ganancia real de forma segura. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Limitaciones del modelo y próximos pasos}
+Como parte del ciclo de mejora continua y escalabilidad del producto de datos, se proponen las siguientes evoluciones para futuras iteraciones:
+
+\begin{itemize}
+  \item \textbf{Asignación de costos fijos:} el modelo actual contempla gastos operativos directos. Una versión futura podría integrar el prorrateo de costos fijos corporativos, como estructura y marketing, por región para obtener un margen neto más preciso.
+  \item \textbf{Conectividad y automatización:} se recomienda transicionar desde archivos locales estáticos (.xlsx) hacia una conexión automatizada, mediante \textit{Data Gateways}, conectada al ERP corporativo o a una base de datos relacional.
+  \item \textbf{Análisis predictivo:} incorporar algoritmos de pronóstico nativos para proyectar el comportamiento de la utilidad en los próximos trimestres con base en la estacionalidad histórica.
+\end{itemize}
+
+\section{Anexo: diccionario de datos}
+La tabla \ref{tab:diccionario-datos} documenta los atributos principales consolidados en la tabla transaccional \textit{Datos} para estandarizar la interpretación de las variables.
+
+\begin{table}[htbp]
+\caption{Diccionario de datos de la tabla transaccional}
+\label{tab:diccionario-datos}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.22\textwidth} >{\RaggedRight\arraybackslash}p{0.15\textwidth} >{\RaggedRight\arraybackslash}X}
+\hline
+\textbf{Campo} & \textbf{Tipo de dato} & \textbf{Descripción y reglas de negocio} \\
+\hline
+País / continente & Texto & Desglose y agrupación geográfica estandarizada donde se ejecutó la operación comercial. \\
+Año / trimestre & Entero / texto & Dimensiones temporales extraídas para el análisis de estacionalidad y tendencias. \\
+Tipo producto & Texto & Clasificación principal de la línea comercial analizada, vinculada con la dimensión Productos. \\
+Ingresos & Decimal & Valor monetario bruto ingresado por transacción. Regla: valor numérico positivo. \\
+Gastos & Decimal & Valor monetario del costo operativo asociado a la venta. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\end{document}
